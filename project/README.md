@@ -1,4 +1,4 @@
-# Sistema de Ponto Facial - FaceTime Pro
+# Sistema de Ponto Facial
 
 Sistema web para consulta de registros de ponto com reconhecimento facial.
 

@@ -527,16 +527,22 @@ body {
   transform: translateY(-1px);
 }
 
+.filter-button:disabled,
+.export-button:disabled,
+.ghost-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 .export-button.secondary {
   background: linear-gradient(135deg, #3f7c7d, #4e7470);
 }
 
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.data-table th {
+.ghost-button {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 2px solid rgba(8, 15, 21, 0.12);
+  background: transparent;
   background-color: #f8f9fa;
   padding: 15px 20px;
   text-align: left;
@@ -985,4 +991,474 @@ body {
   font-weight: 600;
   margin-bottom: 8px;
   color: #080f15;
+}
+
+
+/* Contas - Cadastro de Colaboradores */
+.contas-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.contas-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+/* Seção do Formulário */
+.form-section {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.form-header {
+  background: linear-gradient(135deg, #f8fffe 0%, #f0fdf9 100%);
+  padding: 24px 30px;
+  border-bottom: 1px solid #e5f3f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-header-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.form-icon {
+  width: 50px;
+  height: 46px;
+  background: linear-gradient(135deg, #36be9c, #156053);
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.form-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #080f15;
+  margin: 0 0 4px 0;
+}
+
+.form-description {
+  color: #64748b;
+  margin: 0;
+  font-size: 14px;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-indicator.ready {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-indicator.warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-indicator.processing {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-indicator.processing .status-dot {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Formulário */
+.register-form {
+  padding: 30px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group.upload-group {
+  grid-column: span 2;
+}
+
+.input-label {
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.required {
+  color: #ef4444;
+}
+
+.form-input {
+  padding: 14px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #36be9c;
+  box-shadow: 0 0 0 3px rgba(54, 190, 156, 0.1);
+}
+
+.input-group.error .form-input {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.input-hint {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 6px;
+}
+
+.error-message {
+  color: #ef4444;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Upload de Arquivo */
+.upload-container {
+  position: relative;
+}
+
+.upload-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+.upload-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.upload-icon {
+  color: #9ca3af;
+}
+
+.upload-success-icon {
+  color: #36be9c;
+}
+
+.upload-text,
+.upload-file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.upload-text strong,
+.upload-file-info strong {
+  color: #374151;
+  font-weight: 600;
+}
+
+.upload-text span,
+.upload-file-info span {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+/* Status do Formulário */
+.form-status {
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+.form-status.success {
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+}
+
+.form-status.error {
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+}
+
+.status-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-status.success .status-content {
+  color: #166534;
+}
+
+.form-status.error .status-content {
+  color: #dc2626;
+}
+
+/* Ações do Formulário */
+.form-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+  padding-top: 24px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #36be9c, #156053);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(54, 190, 156, 0.3);
+}
+
+.btn-secondary {
+  background: #f9fafb;
+  color: #374151;
+  border: 2px solid #e5e7eb;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Seção de Orientações */
+.guidelines-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.guidelines-card,
+.info-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.guidelines-header,
+.info-header {
+  background: linear-gradient(135deg, #fef7ff 0%, #f3e8ff 100%);
+  padding: 20px;
+  border-bottom: 1px solid #e9d5ff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.guidelines-icon,
+.info-icon {
+  color: #7c3aed;
+}
+
+.guidelines-header h3,
+.info-header h4 {
+  color: #080f15;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.guidelines-content,
+.info-content {
+  padding: 20px;
+}
+
+.guidelines-intro {
+  color: #64748b;
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.guidelines-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.guideline-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 14px;
+  color: #374151;
+}
+
+.guideline-check {
+  color: #36be9c;
+  flex-shrink: 0;
+}
+
+.process-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 14px;
+  color: #374151;
+}
+
+.step-number {
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #36be9c, #156053);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .contas-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .guidelines-section {
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .input-group.upload-group {
+    grid-column: span 1;
+  }
+  
+  .form-header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .register-form {
+    padding: 20px;
+  }
+  
+  .guidelines-content,
+  .info-content {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contas-container {
+    margin: 0 -10px;
+  }
+  
+  .form-section,
+  .guidelines-card,
+  .info-card {
+    border-radius: 12px;
+  }
+  
+  .register-form {
+    padding: 16px;
+  }
+  
+  .form-header {
+    padding: 20px 16px;
+  }
+  
+  .upload-area {
+    padding: 20px 16px;
+  }
 }

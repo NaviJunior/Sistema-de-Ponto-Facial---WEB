@@ -8,8 +8,7 @@ const EmployeeRecords = () => {
   const employees = [
     { id: 1, name: 'Ivan Junior', matricula: '101013' },
     { id: 2, name: 'Maria Santos', matricula: '101014' },
-    { id: 3, name: 'Pedro Costa', matricula: '101015' },
-    { id: 4, name: 'Ana Oliveira', matricula: '101016' }
+    { id: 3, name: 'Pedro Costa', matricula: '101015' }
   ];
 
   const allRecords = [
@@ -48,13 +47,6 @@ const EmployeeRecords = () => {
       entries: ['09:00', '12:00', '14:30', '19:00'],
       totalHours: '8h 30m'
     },
-    {
-      employee: 'Ana Oliveira',
-      matricula: '101016',
-      date: '04/09/2025',
-      entries: ['09:00'],
-      totalHours: 'Em andamento'
-    }
   ];
 
   const filteredRecords = selectedEmployee 
